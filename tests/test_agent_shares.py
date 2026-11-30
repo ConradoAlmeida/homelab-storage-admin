@@ -48,6 +48,17 @@ def test_create_share_btrfs_sem_politica_cria_subvolume(agent_module, monkeypatc
     assert "shadow:" not in texto
 
 
+def test_create_share_libera_o_dono_no_samba(agent_module, monkeypatch):
+    agent = agent_module
+    prepare(agent, monkeypatch)
+    monkeypatch.setattr(agent, "_user_exists", lambda name: True)
+    path = Path(agent.STORAGE_ROOT) / "docs"
+    agent.op_create_share("docs", str(path), snapshot=False)
+    texto = Path(agent.SMB_CONF).read_text()
+    assert f"valid users = {agent.SHARE_OWNER} @docs_ro @docs_rw" in texto
+    assert f"write list = {agent.SHARE_OWNER} @docs_rw" in texto
+
+
 def test_create_share_btrfs_desmontado_sem_snapshot_recusa(agent_module, monkeypatch):
     agent = agent_module
     prepare(agent, monkeypatch)

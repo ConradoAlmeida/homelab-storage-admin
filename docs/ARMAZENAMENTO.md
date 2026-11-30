@@ -174,9 +174,10 @@ backup `.bak-AAAAMMDD-HHMMSS`.
 
 Cada share novo cria os grupos `<share>`, `<share>_ro` e `<share>_rw`, com
 permissões `2775`. O dono padrão é `conrado` (ajustável em
-`SHARE_OWNER` no service do agente). O checkbox **Privado** adiciona
-`browseable = no`; a restrição real continua sendo o grupo `<share>_rw`
-(adicione só o dono nele).
+`SHARE_OWNER` no service do agente) e entra em `valid users` e `write list`,
+então continua com acesso mesmo sem estar em `_ro`/`_rw`. O checkbox **Privado**
+adiciona `browseable = no`; para os demais, a restrição real continua sendo o
+grupo `<share>_rw`.
 
 **Usuários → Novo grupo** cria um grupo Linux/Samba com nome validado e GID
 opcional (1000–60000). O agente bloqueia grupos reservados, grupos existentes e
