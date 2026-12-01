@@ -118,6 +118,12 @@ que nao sobrou nada e recriar o snapshot. Repositorios em `~` nao sao tocados.
   Com a VM ligada (`--manter`), ative pelo painel ou `sudo ufw enable` e
   mantenha o console aberto; para voltar, `sudo ufw disable` ou reverta o
   snapshot.
+- **Deploy de app com banco existente:** no repo da app, rode o
+  `deploy.sh`/`update_production.sh`; o preflight compara os mounts do Compose
+  com `DATA_DIR`/`MEDIA_DIR` do `.env` e aborta se divergirem. Na VM, crie um
+  banco/usuario, rode o deploy de novo e confirme que o banco e os dados
+  continuam. Caso real que originou o guard: `DATA_DIR` fixo em
+  `/mnt/data/datasheets` em vez de `/mnt/data/apps/datasheets`.
 - **Backups/restic:** anexe um disco virtual secundario (ex.: `/dev/vdb`) e use
   o wizard do painel; loop devices tambem servem para o repo restic.
 - **Disco:** 18 GB com ~11 GB livres (crescido em 2026-11-15); ainda cabe um
